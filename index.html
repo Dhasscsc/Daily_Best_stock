@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 தினசரி பங்கு செயல்பாடு - Volume உடன்</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Tamil', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            color: #f1f5f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .date-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .date-card {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .date-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .date-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .date-value input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .nifty-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+
+        .nifty-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nifty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .nifty-card {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .nifty-card label {
+            font-size: 11px;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nifty-card input, .nifty-card select {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .stock-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .buy-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sell-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #60a5fa;
+        }
+
+        .btn-outline:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .paste-area {
+            background: #0f172a;
+            border: 2px dashed #10b981;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .paste-area textarea {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .paste-hint {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .format-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .format-btn {
+            background: #334155;
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #0f172a;
+            padding: 12px;
+            text-align: left;
+            color: #94a3b8;
+            font-weight: 600;
+            border-bottom: 2px solid #334155;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .buy-table th {
+            border-bottom-color: #10b981;
+        }
+
+        .sell-table th {
+            border-bottom-color: #ef4444;
+        }
+
+        .delete-row {
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            color: #ef4444;
+            font-size: 12px;
+        }
+
+        .delete-row:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+
+        .action-bar {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid #334155;
+        }
+
+        .history-section {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #334155;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #0f172a;
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover {
+            background: #1e293b;
+            transform: translateX(5px);
+        }
+
+        .history-date {
+            font-weight: 600;
+            color: #60a5fa;
+        }
+
+        .history-summary {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .volume-badge {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+            .header, .date-section .btn, .paste-area, .action-bar, .history-section, .btn-group, #toast {
+                display: none;
+            }
+            .date-section, .nifty-section, .stock-section {
+                background: white;
+                border: 1px solid #ddd;
+                margin: 10px 0;
+            }
+            table {
+                border: 1px solid #ddd;
+            }
+            th {
+                background: #f0f0f0;
+                color: black;
+            }
+            td {
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 தினசரி பங்கு செயல்பாடு பதிவேடு (Volume உடன்)</h1>
+            <p>Tab / Space / Comma - எந்த வடிவமைப்பிலும் Paste செய்யலாம்</p>
+        </div>
+
+        <div class="date-section">
+            <div class="date-grid">
+                <div class="date-card">
+                    <div class="date-label">📅 தேதி (Date)</div>
+                    <div class="date-value"><input type="date" id="tradeDate" onchange="updateDay()"></div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">📆 கிழமை (Day)</div>
+                    <div class="date-value"><input type="text" id="dayName" readonly placeholder="தானாக வரும்"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nifty-section">
+            <div class="nifty-title">🇮🇳 நிப்டி (NIFTY 50)</div>
+            <div class="nifty-grid">
+                <div class="nifty-card"><label>📊 குளோஸ் (Close)</label><input type="number" id="niftyClose" step="0.05" placeholder="24500.50"></div>
+                <div class="nifty-card"><label>📈 புள்ளிகள் மாற்றம்</label><input type="number" id="niftyPoints" step="0.05" placeholder="+150.25"></div>
+                <div class="nifty-card"><label>📊 சதவீதம் (%)</label><input type="number" id="niftyPercent" step="0.01" placeholder="+0.65"></div>
+                <div class="nifty-card"><label>🎯 டிரெண்ட் (Trend)</label>
+                    <select id="niftyTrend">
+                        <option value="BUY">🟢 BUY - ஏறும் போக்கு</option>
+                        <option value="SELL">🔴 SELL - இறங்கும் போக்கு</option>
+                        <option value="NEUTRAL">🟡 NEUTRAL - நடுநிலை</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUY Stocks -->
+        <div class="stock-section">
+            <div class="section-header">
+                <div class="buy-header">🟢 BUY - ஏறிய பங்குகள்</div>
+                <div class="btn-group">
+                    <button class="btn btn-outline" onclick="showBuyPaste()">📋 Paste Data</button>
+                    <button class="btn btn-primary" onclick="addBuyRow()">+ கையால் சேர்</button>
+                </div>
+            </div>
+            
+            <div id="buyPasteArea" class="paste-area" style="display: none;">
+                <div class="format-buttons">
+                    <span style="font-size: 11px; color: #94a3b8;">வடிவமைப்பு: StockName [Tab/Space/Comma] LTP [Tab/Space/Comma] Change [Tab/Space/Comma] Change% [Tab/Space/Comma] Volume</span>
+                </div>
+                <textarea id="buyPasteData" rows="8" placeholder="RELAXO	339.25	37.25	12.33	16842941
+BLISSGVS	424.40	27.55	6.94	7739080
+INDSWFTLAB	153.00	18.17	13.48	7365010
+TBZ	165.49	27.58	20.00	6304047"></textarea>
+                <div class="paste-hint">💡 Tab / Space / Comma - எந்த பிரிப்பானிலும் வேலை செய்யும் | Volume இல்லை என்றால் காலியாக விடலாம்</div>
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-success" onclick="processBuyPaste()">✅ பதிவேற்று</button>
+                    <button class="btn btn-outline" onclick="hideBuyPaste()">❌ ரத்து</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="buy-table">
+                    <thead><tr><th>#</th><th>📊 Stock</th><th>💰 LTP</th><th>📈 Change</th><th>📊 Change%</th><th>📊 Volume</th><th>🗑️</th></tr></thead>
+                    <tbody id="buyTableBody"><tr class="empty-state"><td colspan="7">📭 BUY பங்குகள் இல்லை</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SELL Stocks -->
+        <div class="stock-section">
+            <div class="section-header">
+                <div class="sell-header">🔴 SELL - இறங்கிய பங்குகள்</div>
+                <div class="btn-group">
+                    <button class="btn btn-outline" onclick="showSellPaste()">📋 Paste Data</button>
+                    <button class="btn btn-primary" onclick="addSellRow()">+ கையால் சேர்</button>
+                </div>
+            </div>
+            
+            <div id="sellPasteArea" class="paste-area" style="display: none;">
+                <textarea id="sellPasteData" rows="8" placeholder="WIPRO	520	-15	-2.8	12100000
+ITC	430	-8	-1.8	18500000"></textarea>
+                <div class="paste-hint">💡 Tab / Space / Comma - எந்த பிரிப்பானிலும் வேலை செய்யும்</div>
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-success" onclick="processSellPaste()">✅ பதிவேற்று</button>
+                    <button class="btn btn-outline" onclick="hideSellPaste()">❌ ரத்து</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="sell-table">
+                    <thead><tr><th>#</th><th>📊 Stock</th><th>💰 LTP</th><th>📉 Change</th><th>📊 Change%</th><th>📊 Volume</th><th>🗑️</th></tr></thead>
+                    <tbody id="sellTableBody"><tr class="empty-state"><td colspan="7">📭 SELL பங்குகள் இல்லை</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button class="btn btn-primary" onclick="saveData()">💾 சேமி</button>
+            <button class="btn btn-success" onclick="printReport()">🖨️ அச்சிடு</button>
+            <button class="btn btn-warning" onclick="shareWhatsApp()">📱 WhatsApp</button>
+            <button class="btn btn-outline" onclick="exportToExcel()">📊 Excel</button>
+        </div>
+
+        <div class="history-section">
+            <div class="section-header">
+                <div style="font-size: 18px; font-weight: 700;">📅 முந்தைய நாட்கள்</div>
+                <button class="btn btn-outline" onclick="loadToday()">📅 இன்றைய தேதி</button>
+            </div>
+            <div class="history-list" id="historyList"><div class="empty-state">📭 வரலாறு இல்லை</div></div>
+        </div>
+    </div>
+    <div id="toast"></div>
+
+    <script>
+        let allData = JSON.parse(localStorage.getItem('dailyStocksDataVolume') || '{}');
+        let currentDate = new Date().toISOString().split('T')[0];
+
+        function init() {
+            document.getElementById('tradeDate').value = currentDate;
+            updateDay();
+            loadDataForDate(currentDate);
+        }
+
+        function updateDay() {
+            const date = document.getElementById('tradeDate').value;
+            if (date) {
+                const days = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+                const d = new Date(date);
+                document.getElementById('dayName').value = days[d.getDay()];
+                currentDate = date;
+            }
+        }
+
+        function loadDataForDate(date) {
+            const data = allData[date] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            document.getElementById('niftyClose').value = data.nifty.close || '';
+            document.getElementById('niftyPoints').value = data.nifty.points || '';
+            document.getElementById('niftyPercent').value = data.nifty.percent || '';
+            document.getElementById('niftyTrend').value = data.nifty.trend || 'NEUTRAL';
+            renderBuyTable(data.buyStocks || []);
+            renderSellTable(data.sellStocks || []);
+            renderHistory();
+        }
+
+        function renderBuyTable(stocks) {
+            const tbody = document.getElementById('buyTableBody');
+            if (!stocks || stocks.length === 0) {
+                tbody.innerHTML = '<tr class="empty-state"><td colspan="7">📭 BUY பங்குகள் இல்லை</td></tr>';
+                return;
+            }
+            tbody.innerHTML = stocks.map((stock, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(stock.name)}</strong></td>
+                    <td>₹${formatNumber(stock.ltp)}</td>
+                    <td style="color: #10b981;">${stock.change >= 0 ? '+' : ''}${formatNumber(stock.change)}</td>
+                    <td style="color: #10b981;">${stock.changePercent >= 0 ? '+' : ''}${formatNumber(stock.changePercent)}%</td>
+                    <td><span class="volume-badge">📊 ${formatVolume(stock.volume)}</span></td>
+                    <td><button class="delete-row" onclick="deleteBuyRow(${idx})">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSellTable(stocks) {
+            const tbody = document.getElementById('sellTableBody');
+            if (!stocks || stocks.length === 0) {
+                tbody.innerHTML = '<tr class="empty-state"><td colspan="7">📭 SELL பங்குகள் இல்லை</td></tr>';
+                return;
+            }
+            tbody.innerHTML = stocks.map((stock, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(stock.name)}</strong></td>
+                    <td>₹${formatNumber(stock.ltp)}</td>
+                    <td style="color: #ef4444;">${stock.change >= 0 ? '+' : ''}${formatNumber(stock.change)}</td>
+                    <td style="color: #ef4444;">${stock.changePercent >= 0 ? '+' : ''}${formatNumber(stock.changePercent)}%</td>
+                    <td><span class="volume-badge">📊 ${formatVolume(stock.volume)}</span></td>
+                    <td><button class="delete-row" onclick="deleteSellRow(${idx})">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // Smart parse function - handles Tab, Space, Comma
+        function parseLine(line) {
+            line = line.trim();
+            if (!line) return null;
+            
+            // Try comma first
+            if (line.includes(',')) {
+                return line.split(',').map(s => s.trim());
+            }
+            // Try tab
+            if (line.includes('\t')) {
+                return line.split('\t').map(s => s.trim());
+            }
+            // Try space
+            if (line.includes(' ')) {
+                return line.split(/\s+/).map(s => s.trim());
+            }
+            return null;
+        }
+
+        function processBuyPaste() {
+            const text = document.getElementById('buyPasteData').value;
+            const lines = text.split('\n');
+            const stocks = [];
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (let line of lines) {
+                line = line.trim();
+                if (!line) continue;
+                
+                const parts = parseLine(line);
+                if (!parts || parts.length < 4) {
+                    errorCount++;
+                    continue;
+                }
+                
+                const name = parts[0].trim();
+                const ltp = parseFloat(parts[1]);
+                const change = parseFloat(parts[2]);
+                const changePercent = parseFloat(parts[3].replace('%', ''));
+                const volume = parts.length >= 5 ? parts[4].trim() : '—';
+                
+                if (!isNaN(ltp) && !isNaN(change) && !isNaN(changePercent) && name) {
+                    stocks.push({ name: name.toUpperCase(), ltp, change, changePercent, volume });
+                    successCount++;
+                } else {
+                    errorCount++;
+                }
+            }
+            
+            if (stocks.length > 0) {
+                const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+                if (!data.buyStocks) data.buyStocks = [];
+                data.buyStocks.push(...stocks);
+                allData[currentDate] = data;
+                renderBuyTable(data.buyStocks);
+                showToast(`✅ ${successCount} BUY பங்குகள் பதிவேற்றப்பட்டன${errorCount > 0 ? ` (${errorCount} தவறு)` : ''}`);
+                hideBuyPaste();
+            } else {
+                showToast('❌ தவறான வடிவமைப்பு! Stock, LTP, Change, Change%, Volume', 'error');
+            }
+        }
+
+        function processSellPaste() {
+            const text = document.getElementById('sellPasteData').value;
+            const lines = text.split('\n');
+            const stocks = [];
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (let line of lines) {
+                line = line.trim();
+                if (!line) continue;
+                
+                const parts = parseLine(line);
+                if (!parts || parts.length < 4) {
+                    errorCount++;
+                    continue;
+                }
+                
+                const name = parts[0].trim();
+                const ltp = parseFloat(parts[1]);
+                const change = parseFloat(parts[2]);
+                const changePercent = parseFloat(parts[3].replace('%', ''));
+                const volume = parts.length >= 5 ? parts[4].trim() : '—';
+                
+                if (!isNaN(ltp) && !isNaN(change) && !isNaN(changePercent) && name) {
+                    stocks.push({ name: name.toUpperCase(), ltp, change, changePercent, volume });
+                    successCount++;
+                } else {
+                    errorCount++;
+                }
+            }
+            
+            if (stocks.length > 0) {
+                const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+                if (!data.sellStocks) data.sellStocks = [];
+                data.sellStocks.push(...stocks);
+                allData[currentDate] = data;
+                renderSellTable(data.sellStocks);
+                showToast(`✅ ${successCount} SELL பங்குகள் பதிவேற்றப்பட்டன${errorCount > 0 ? ` (${errorCount} தவறு)` : ''}`);
+                hideSellPaste();
+            } else {
+                showToast('❌ தவறான வடிவமைப்பு! Stock, LTP, Change, Change%, Volume', 'error');
+            }
+        }
+
+        function addBuyRow() {
+            const name = prompt('Stock Name:');
+            if (!name) return;
+            const ltp = parseFloat(prompt('LTP (₹):'));
+            if (isNaN(ltp)) return;
+            const change = parseFloat(prompt('Change (₹):'));
+            if (isNaN(change)) return;
+            const changePercent = parseFloat(prompt('Change (%):'));
+            if (isNaN(changePercent)) return;
+            const volume = prompt('Volume:') || '—';
+            
+            const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            if (!data.buyStocks) data.buyStocks = [];
+            data.buyStocks.push({ name: name.toUpperCase(), ltp, change, changePercent, volume });
+            allData[currentDate] = data;
+            renderBuyTable(data.buyStocks);
+            showToast('✅ BUY பங்கு சேர்க்கப்பட்டது');
+        }
+
+        function addSellRow() {
+            const name = prompt('Stock Name:');
+            if (!name) return;
+            const ltp = parseFloat(prompt('LTP (₹):'));
+            if (isNaN(ltp)) return;
+            const change = parseFloat(prompt('Change (₹):'));
+            if (isNaN(change)) return;
+            const changePercent = parseFloat(prompt('Change (%):'));
+            if (isNaN(changePercent)) return;
+            const volume = prompt('Volume:') || '—';
+            
+            const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            if (!data.sellStocks) data.sellStocks = [];
+            data.sellStocks.push({ name: name.toUpperCase(), ltp, change, changePercent, volume });
+            allData[currentDate] = data;
+            renderSellTable(data.sellStocks);
+            showToast('✅ SELL பங்கு சேர்க்கப்பட்டது');
+        }
+
+        function deleteBuyRow(index) {
+            const data = allData[currentDate];
+            if (data && data.buyStocks) {
+                data.buyStocks.splice(index, 1);
+                renderBuyTable(data.buyStocks);
+                showToast('🗑️ BUY பங்கு நீக்கப்பட்டது');
+            }
+        }
+
+        function deleteSellRow(index) {
+            const data = allData[currentDate];
+            if (data && data.sellStocks) {
+                data.sellStocks.splice(index, 1);
+                renderSellTable(data.sellStocks);
+                showToast('🗑️ SELL பங்கு நீக்கப்பட்டது');
+            }
+        }
+
+        function showBuyPaste() { document.getElementById('buyPasteArea').style.display = 'block'; }
+        function hideBuyPaste() { document.getElementById('buyPasteArea').style.display = 'none'; document.getElementById('buyPasteData').value = ''; }
+        function showSellPaste() { document.getElementById('sellPasteArea').style.display = 'block'; }
+        function hideSellPaste() { document.getElementById('sellPasteArea').style.display = 'none'; document.getElementById('sellPasteData').value = ''; }
+
+        function saveData() {
+            const data = allData[currentDate] || { buyStocks: [], sellStocks: [] };
+            data.nifty = {
+                close: document.getElementById('niftyClose').value,
+                points: document.getElementById('niftyPoints').value,
+                percent: document.getElementById('niftyPercent').value,
+                trend: document.getElementById('niftyTrend').value
+            };
+            allData[currentDate] = data;
+            localStorage.setItem('dailyStocksDataVolume', JSON.stringify(allData));
+            renderHistory();
+            showToast('💾 தரவுகள் சேமிக்கப்பட்டன!');
+        }
+
+        function loadToday() {
+            currentDate = new Date().toISOString().split('T')[0];
+            document.getElementById('tradeDate').value = currentDate;
+            updateDay();
+            loadDataForDate(currentDate);
+            showToast('📅 இன்றைய தேதிக்கு மாற்றப்பட்டது');
+        }
+
+        function renderHistory() {
+            const dates = Object.keys(allData).sort().reverse();
+            const historyDiv = document.getElementById('historyList');
+            if (dates.length === 0) {
+                historyDiv.innerHTML = '<div class="empty-state">📭 வரலாறு இல்லை</div>';
+                return;
+            }
+            const days = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+            historyDiv.innerHTML = dates.map(date => {
+                const data = allData[date];
+                const buyCount = (data.buyStocks || []).length;
+                const sellCount = (data.sellStocks || []).length;
+                const d = new Date(date);
+                return `<div class="history-item" onclick="loadDataForDate('${date}')">
+                    <div><div class="history-date">📅 ${date} (${days[d.getDay()]})</div>
+                    <div class="history-summary">🟢 ${buyCount} | 🔴 ${sellCount}</div></div>
+                    <div class="history-actions"><button class="btn btn-outline" onclick="event.stopPropagation(); deleteHistory('${date}')">🗑️</button></div>
+                </div>`;
+            }).join('');
+        }
+
+        function deleteHistory(date) {
+            if (confirm(`${date} நீக்கவா?`)) {
+                delete allData[date];
+                localStorage.setItem('dailyStocksDataVolume', JSON.stringify(allData));
+                if (currentDate === date) loadDataForDate(currentDate);
+                renderHistory();
+                showToast(`🗑️ ${date} நீக்கப்பட்டது`);
+            }
+        }
+
+        function printReport() {
+            const date = currentDate;
+            const data = allData[date] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            const days = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+            const d = new Date(date);
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html><head><meta charset="UTF-8"><title>Stock Report ${date}</title>
+                <style>body{font-family:Arial;margin:30px}th{background:#1e293b;color:white;padding:10px}td{border:1px solid #ddd;padding:8px}table{border-collapse:collapse;width:100%}</style>
+                </head><body><h1>📊 தினசரி பங்கு செயல்பாடு</h1>
+                <p><strong>தேதி:</strong> ${date} (${days[d.getDay()]})</p>
+                <div style="background:#f0f9ff;padding:15px;margin-bottom:20px">
+                <h3>🇮🇳 நிப்டி 50</h3><p>குளோஸ்: ${data.nifty.close || '-'} | புள்ளிகள்: ${data.nifty.points || '-'} | %: ${data.nifty.percent || '-'}% | டிரெண்ட்: ${data.nifty.trend || 'NEUTRAL'}</p></div>
+                <h3 style="color:green">🟢 BUY - ஏறிய பங்குகள்</h3>
+                <table><thead><tr><th>#</th><th>Stock</th><th>LTP</th><th>Change</th><th>Change%</th><th>Volume</th></tr></thead><tbody>
+                ${(data.buyStocks || []).map((s,i) => `<tr><td>${i+1}</td><td>${s.name}</td><td>₹${formatNumber(s.ltp)}</td><td style="color:green">+${s.change}</td><td style="color:green">+${s.changePercent}%</td><td>${formatVolume(s.volume)}</td></tr>`).join('')}
+                ${(data.buyStocks || []).length === 0 ? '<tr><td colspan="6">தரவுகள் இல்லை</td></tr>' : ''}
+                </tbody></table>
+                <h3 style="color:red">🔴 SELL - இறங்கிய பங்குகள்</h3>
+                <table><thead><tr><th>#</th><th>Stock</th><th>LTP</th><th>Change</th><th>Change%</th><th>Volume</th></tr></thead><tbody>
+                ${(data.sellStocks || []).map((s,i) => `<tr><td>${i+1}</td><td>${s.name}</td><td>₹${formatNumber(s.ltp)}</td><td style="color:red">${s.change}</td><td style="color:red">${s.changePercent}%</td><td>${formatVolume(s.volume)}</td></tr>`).join('')}
+                ${(data.sellStocks || []).length === 0 ? '<tr><td colspan="6">தரவுகள் இல்லை</td></tr>' : ''}
+                </tbody></table>
+                <p style="margin-top:30px;text-align:center">⚠️ கல்வி நோக்கத்திற்கு மட்டுமே</p>
+                </body></html>
+            `);
+            win.document.close();
+            win.print();
+        }
+
+        function shareWhatsApp() {
+            const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            const days = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+            const d = new Date(currentDate);
+            let msg = `📊 *தினசரி பங்கு செயல்பாடு* 📊\n\n📅 ${currentDate} (${days[d.getDay()]})\n\n`;
+            msg += `🇮🇳 *நிப்டி:* ${data.nifty.close || '-'} (${data.nifty.percent || '-'}%) | ${data.nifty.trend || 'NEUTRAL'}\n\n`;
+            msg += `🟢 *BUY பங்குகள்:*\n`;
+            (data.buyStocks || []).forEach(s => msg += `• ${s.name} - ₹${formatNumber(s.ltp)} (${s.changePercent}%) | Vol: ${formatVolume(s.volume)}\n`);
+            msg += `\n🔴 *SELL பங்குகள்:*\n`;
+            (data.sellStocks || []).forEach(s => msg += `• ${s.name} - ₹${formatNumber(s.ltp)} (${s.changePercent}%) | Vol: ${formatVolume(s.volume)}\n`);
+            msg += `\n⚠️ கல்வி நோக்கத்திற்கு மட்டுமே`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function exportToExcel() {
+            const data = allData[currentDate] || { nifty: {}, buyStocks: [], sellStocks: [] };
+            let csv = `Date,${currentDate}\nDay,${document.getElementById('dayName').value}\n\n`;
+            csv += `NIFTY Close,${data.nifty.close}\nNIFTY Points,${data.nifty.points}\nNIFTY Percent,${data.nifty.percent}\nNIFTY Trend,${data.nifty.trend}\n\n`;
+            csv += `BUY STOCKS\nStock Name,LTP (₹),Change (₹),Change (%),Volume\n`;
+            (data.buyStocks || []).forEach(s => csv += `${s.name},${s.ltp},${s.change},${s.changePercent},${s.volume || '—'}\n`);
+            csv += `\nSELL STOCKS\nStock Name,LTP (₹),Change (₹),Change (%),Volume\n`;
+            (data.sellStocks || []).forEach(s => csv += `${s.name},${s.ltp},${s.change},${s.changePercent},${s.volume || '—'}\n`);
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `stocks_${currentDate}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📊 Excel பதிவிறக்கம்');
+        }
+
+        function formatNumber(num) { return (num === undefined || isNaN(num)) ? '0' : num.toFixed(2); }
+        function formatVolume(vol) { return (vol && vol !== '—') ? vol : '—'; }
+        function escapeHtml(str) { return str ? str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])) : ''; }
+        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.opacity = '1'; setTimeout(() => t.style.opacity = '0', 2500); }
+
+        document.getElementById('tradeDate').addEventListener('change', function() { currentDate = this.value; updateDay(); loadDataForDate(currentDate); });
+        init();
+    </script>
+</body>
+</html>
